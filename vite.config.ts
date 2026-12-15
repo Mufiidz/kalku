@@ -15,7 +15,6 @@ export default defineConfig({
       start: true,
       extensions: [".jsx", ".tsx"],
       diagnostics: true,
-      ssr: true,
     }), // add `ssr: true` for streaming SSR
     fileRoutes({ types: true }),
   ],
