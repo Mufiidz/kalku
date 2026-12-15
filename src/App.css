@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f3efe4;
+  --color-paper-soft: #faf7f0;
+  --color-cream: #fdfbf6;
+  --color-ink: #1e2a22;
+  --color-ink-soft: #5d675d;
+  --color-forest: #1f4a35;
+  --color-forest-deep: #143122;
+  --color-moss: #7c9163;
+  --color-clay: #b45f3f;
+  --color-sand: #e6ddc9;
+  --color-line: #d6ccb7;
+  --color-lime: #d9e5b8;
+
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 12% 6%, rgb(217 229 184 / 28%), transparent 32%),
+      radial-gradient(circle at 88% 2%, rgb(180 95 63 / 8%), transparent 26%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #d9e5b8;
+    color: #143122;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1f4a35;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .paper-texture {
+    background-image: radial-gradient(rgb(31 74 53 / 6%) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .calc-card {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms ease;
+  }
+
+  .calc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -28px var(--calc-accent-shadow);
+  }
+
+  .ticker {
+    animation: ticker 38s linear infinite;
+  }
+
+  .ticker:hover {
+    animation-play-state: paused;
+  }
+}
+
+@layer utilities {
+  .numeric {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .animate-rise {
+    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-rise-1 {
+    animation: rise 700ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-rise-2 {
+    animation: rise 700ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-rise-3 {
+    animation: rise 700ms 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise,
+  .animate-rise-1,
+  .animate-rise-2,
+  .animate-rise-3,
+  .ticker {
+    animation: none;
+  }
+
+  .calc-card:hover {
+    transform: none;
+  }
+}
